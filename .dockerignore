@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+coverage
+backend/storage/*.sqlite
+backend/storage/*.sqlite-*
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep

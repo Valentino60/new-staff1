@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+backend/storage/*.sqlite
+backend/storage/*.sqlite-*
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+coverage/
+node_modules/
+__pycache__/
+*.py[cod]

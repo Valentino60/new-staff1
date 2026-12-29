@@ -1,0 +1,12 @@
+{
+  "name": "iceberry-technology-platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write \"**/*.{html,css,js,json,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{html,css,js,json,yml,yaml}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}

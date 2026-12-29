@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Secure customer and administration portal for Iceberry Technology."
+    />
+    <meta name="theme-color" content="#101a35" />
+    <title>Client portal — Iceberry Technology</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portal.css" />
+    <script src="api-client.js" defer></script>
+    <script src="portal.js" defer></script>
+  </head>
+  <body class="portal-body">
+    <header class="portal-header">
+      <a class="brand brand-light" href="/" aria-label="Iceberry home"
+        ><span class="brand-mark" aria-hidden="true"><span></span></span
+        ><span class="brand-copy">iceberry<span>technology</span></span></a
+      >
+      <div class="portal-header-actions">
+        <a class="portal-home-link" href="/">Back to website</a>
+        <button
+          class="portal-action"
+          id="notifications-button"
+          type="button"
+          hidden
+        >
+          Notifications <span id="notification-count"></span>
+        </button>
+        <button class="portal-action" id="logout-button" type="button" hidden>
+          Sign out
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="auth-view" id="auth-view">
+        <div class="auth-aside">
+          <div class="eyebrow eyebrow-light">
+            <span class="eyebrow-line"></span> ICEBERRY CLIENT SPACE
+          </div>
+          <h1>Good work,<br /><span>all in one place.</span></h1>
+          <p>
+            Keep up with project progress, service requests, invoices, and
+            support conversations.
+          </p>
+          <div class="auth-aside-note">
+            <span>✳</span> A calmer way to work together.
+          </div>
+        </div>
+        <div class="auth-card">
+          <div class="auth-switch" role="tablist" aria-label="Account options">
+            <button type="button" class="auth-tab active" data-auth-tab="login">
+              Sign in
+            </button>
+            <button type="button" class="auth-tab" data-auth-tab="register">
+              Create account
+            </button>
+          </div>
+          <form id="login-form" class="auth-form">
+            <h2>Welcome back</h2>
+            <p>Sign in to your Iceberry account.</p>
+            <label
+              >Email address<input
+                name="email"
+                type="email"
+                autocomplete="username"
+                required
+            /></label>
+            <label
+              >Password<input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+            /></label>
+            <button class="button button-primary" type="submit">
+              Sign in <span>→</span>
+            </button>
+            <button
+              class="auth-text-button"
+              type="button"
+              data-auth-tab="forgot"
+            >
+              Forgot your password?
+            </button>
+          </form>
+          <form id="register-form" class="auth-form" hidden>
+            <h2>Create your account</h2>
+            <p>Set up a secure customer account.</p>
+            <label
+              >Full name<input
+                name="full_name"
+                autocomplete="name"
+                required
+                minlength="2"
+                maxlength="120"
+            /></label>
+            <label
+              >Work email<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+            /></label>
+            <label
+              >Phone<input name="phone" type="tel" autocomplete="tel"
+            /></label>
+            <label
+              >Organization (optional)<input
+                name="organization"
+                autocomplete="organization"
+            /></label>
+            <label
+              >Password <small>Use at least 12 characters.</small
+              ><input
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                required
+                minlength="12"
+            /></label>
+            <button class="button button-primary" type="submit">
+              Create account <span>→</span>
+            </button>
+          </form>
+          <form id="forgot-form" class="auth-form" hidden>
+            <h2>Reset your password</h2>
+            <p>
+              Enter your account email. If it exists, we’ll send reset
+              instructions.
+            </p>
+            <label
+              >Email address<input
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+            /></label>
+            <button class="button button-primary" type="submit">
+              Send reset instructions <span>→</span>
+            </button>
+            <button
+              class="auth-text-button"
+              type="button"
+              data-auth-tab="login"
+            >
+              Back to sign in
+            </button>
+          </form>
+          <form id="reset-form" class="auth-form" hidden>
+            <h2>Choose a new password</h2>
+            <p>Reset links expire after 30 minutes.</p>
+            <label
+              >New password<input
+                name="password"
+                type="password"
+                required
+                minlength="12"
+                autocomplete="new-password"
+            /></label>
+            <button class="button button-primary" type="submit">
+              Update password <span>→</span>
+            </button>
+          </form>
+          <div
+            class="auth-feedback"
+            id="auth-feedback"
+            aria-live="polite"
+          ></div>
+          <div class="auth-demo-note">
+            For administrator access, sign in with the account created during
+            server setup.
+          </div>
+        </div>
+      </section>
+
+      <section class="portal-app" id="portal-app" hidden>
+        <aside class="portal-sidebar">
+          <div class="sidebar-user">
+            <span class="sidebar-avatar" id="user-initial">I</span>
+            <div>
+              <b id="user-name">Iceberry user</b
+              ><small id="user-role">Customer</small>
+            </div>
+          </div>
+          <nav id="portal-navigation" aria-label="Portal sections"></nav>
+          <a class="sidebar-back" href="/">← Back to Iceberry</a>
+        </aside>
+        <section class="portal-content">
+          <div class="portal-welcome">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-line"></span> YOUR ICEBERRY SPACE
+              </div>
+              <h1 id="workspace-title">Overview</h1>
+              <p id="workspace-subtitle">A clear view of what's happening.</p>
+            </div>
+            <div id="workspace-actions"></div>
+          </div>
+          <div id="workspace" aria-live="polite">
+            <div class="portal-loading">Loading your workspace…</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog
+      class="portal-dialog"
+      id="record-dialog"
+      aria-labelledby="record-title"
+    >
+      <form method="dialog" class="dialog-dismiss">
+        <button class="dialog-close" aria-label="Close dialog">×</button>
+      </form>
+      <h2 id="record-title">Record</h2>
+      <form id="record-form" class="record-form"></form>
+    </dialog>
+    <dialog
+      class="portal-dialog notifications-dialog"
+      id="notifications-dialog"
+      aria-labelledby="notifications-title"
+    >
+      <form method="dialog" class="dialog-dismiss">
+        <button class="dialog-close" aria-label="Close notifications">×</button>
+      </form>
+      <h2 id="notifications-title">Notifications</h2>
+      <div id="notifications-list"></div>
+    </dialog>
+    <dialog
+      class="portal-dialog"
+      id="message-dialog"
+      aria-labelledby="message-title"
+    >
+      <form method="dialog" class="dialog-dismiss">
+        <button class="dialog-close" aria-label="Close message">×</button>
+      </form>
+      <h2 id="message-title">Contact message</h2>
+      <div id="message-content"></div>
+    </dialog>
+    <div
+      class="portal-toast"
+      id="portal-toast"
+      role="status"
+      aria-live="polite"
+    ></div>
+  </body>
+</html>
